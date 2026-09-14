@@ -1,0 +1,15 @@
+{
+    "types":"A list specifying all particle types as strings",
+    "types":"NC5 is pure nanocolloid: 'centerNC' is the colloid core, 'patchA' the six",
+    "types":"reactive arms. tPNC5's 'center'/'monomer' types belonged to tPEG and are gone.",
+    "types": ["patchA","centerNC"],
+
+    "diameters":"A list of all particle diameters matching order in types",
+    "diameters": [1,5],
+
+    "mass":"A list of particle masses matching order in types",
+    "mass": [1,125],
+
+    "excluded_volume":"A list defining if particles should be used in vol. frac. calculations",
+    "excluded_volume":[true,true]
+}

@@ -1,0 +1,22 @@
+{
+    "dt":"The amount of time to integrate for each step",
+    "dt":0.001,
+
+    "method":"The method to be used for integration",
+    "method":{
+        "class":"The hoomd method class to be made",
+        "class":"Langevin",
+
+        "filter":"The filter to be passed to the method",
+        "filter":"all",
+
+        "options":"The non-filter arguments to be passed to the method",
+        "options":{"default_gamma":0.1,"kT":1},
+
+        "note":"tPNC5 carried a per-type drag block here: \"gamma\": {\"centerC\": 0.5}.",
+        "note":"'centerC' was never a declared particle type, so it had no effect. It is",
+        "note":"dropped in NC5; every particle uses default_gamma = 0.1. If you do want a",
+        "note":"per-type drag, add a 'gamma' key mapping a real type (patchA / centerNC)",
+        "note":"to a value -- build_simulation() calls .items() on that key whenever it is",
+        "note":"present, so it must be a dict and nothing else."}
+}

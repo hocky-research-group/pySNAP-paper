@@ -1,0 +1,133 @@
+{
+    "ExpandedLJ": {
+        "ExpandedLJ": "If any of the keys are not hoomd pair classes, an error with be thrown",
+        "module": [
+            "md",
+            "pair"
+        ],
+        "nlist_name": "cell",
+        "options": {
+            "default_r_cut": 1.122462048309373,
+            "mode": "shift"
+        },
+        "default_params": {
+            "epsilon": 0,
+            "sigma": 0,
+            "delta": 0
+        },
+        "params": {
+            "P1": [
+                "centerC",
+                "centerC",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 99.0
+                }
+            ],
+            "P2": [
+                "centerC",
+                "anchor",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 49.5
+                }
+            ],
+            "P3": [
+                "centerC",
+                "patchA",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 49.5
+                }
+            ],
+            "P4": [
+                "centerC",
+                "patchB",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 49.5
+                }
+            ],
+            "P5": [
+                "anchor",
+                "anchor",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ],
+            "P6": [
+                "anchor",
+                "patchB",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ],
+            "P7": [
+                "anchor",
+                "patchA",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ],
+            "P8": [
+                "patchA",
+                "patchA",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ],
+            "P9": [
+                "patchA",
+                "patchB",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ],
+            "P10": [
+                "patchB",
+                "patchB",
+                {
+                    "epsilon": 1,
+                    "sigma": 1,
+                    "delta": 0.0
+                }
+            ]
+        },
+        "rcuts": {
+            "P1": [
+                "centerC",
+                "centerC",
+                100.12246204830937
+            ],
+            "P2": [
+                "centerC",
+                "anchor",
+                50.62246204830937
+            ],
+            "P3": [
+                "centerC",
+                "patchA",
+                50.62246204830937
+            ],
+            "P4": [
+                "centerC",
+                "patchB",
+                50.62246204830937
+            ]
+        }
+    }
+}

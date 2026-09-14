@@ -1,0 +1,17 @@
+{
+    "all": {
+        "class": "All",
+        "composite": false,
+        "options": {}
+    },
+    "integrated": {
+        "class": "Rigid",
+        "composite": false,
+        "options": {
+            "flags": [
+                "center",
+                "free"
+            ]
+        }
+    }
+}

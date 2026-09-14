@@ -1,0 +1,28 @@
+{
+    "nlist": "cell",
+    "thermo": "Thermo1",
+    "check_steps": 100,
+    "nearestNeighbor": true,
+    "specs": {
+        "RXNAB": {
+            "pair": ["patchA", "patchA"],
+            "bond": "Harmonic",
+            "bond_typename": "RXNAB",
+
+            "kon": "Association rate. Swept in NC5 (workflow variable 'kon').",
+            "kon": "!vf_kon",
+
+            "epsilon": "Bond energy in kT. Swept in NC5 (workflow variable 'epsilon').",
+            "epsilon": "Consumed by prod/job.py, which sets koff = kon / exp(epsilon)",
+            "epsilon": "and then pops this key -- build_dybond() does not understand it.",
+            "epsilon": "!vf_epsilon",
+
+            "koff": null,
+            "r0": 0.97,
+            "rmin": 0.8,
+            "rmax": 1.2,
+            "metropolis": true,
+            "self_avoid_chain": false
+        }
+    }
+}

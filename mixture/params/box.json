@@ -1,0 +1,18 @@
+{
+    "dimensions":"number of simulation dimensions",
+    "dimensions":3,
+
+    "box_length":"Sets the box length, list of size dim or float",
+    "box_length":180,
+    
+    "vol_frac":"Helps set box size if box_length not set",
+    "vol_frac":null,
+    "vol_frac_mols":"A list specifying which molecules should be counted toward the vol frac",
+    "vol_frac_mols":["NC","tpeg"],
+
+    "placement_style":"How to put the molecules in the box, options are currently random and simple_cubic",
+    "placement_style":"simple_cubic",
+
+    "placement_order":"Used for simple cubic placement style, currently just 'alternating' with sequential defualt",
+    "placement_order":"random"
+}

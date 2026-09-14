@@ -1,0 +1,17 @@
+# Throughput of the rigid-core droplets against the number of tether beads per droplet.
+# Two droplets of diameter D = 100 sigma with P = 800 binders each, the emulsion_rigid_core
+# parameters at nc = 1, eta = 0.08, epsilon = 15, placed by gen_mixture without
+# equilibration. Each point: a 100-step warm-up, then 2000 steps timed by wall clock.
+# One NVIDIA L40S (Torch node gl063), Slurm job 17500951, examples tarball 5e03e74,
+# pySNAP feat/partial-rigid-core (merged to main as 2c79072). Source log:
+# pysnap-paper/smoke/bench_cores_17500951.log.
+# n_beads anchors_per_bead tps
+1 800 336.4
+2 400 623.9
+4 200 1088.2
+8 100 1739.7
+20 40 2721.7
+40 20 3338.4
+80 10 3753.0
+200 4 3994.3
+800 1 3848.9

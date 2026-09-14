@@ -1,0 +1,4 @@
+{
+    "performance_period": {"class": "Periodic", "composite": false, "options": {"period": 100000}},
+    "gsd_period":         {"class": "Periodic", "composite": false, "options": {"period": 50000}}
+}

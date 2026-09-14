@@ -1,0 +1,9 @@
+{
+    "performance": {
+        "class": "Logger",
+        "categories": ["scalar", "string"],
+        "loggables": [
+            [["simulation"], ["timestep", "tps"]]
+        ]
+    }
+}

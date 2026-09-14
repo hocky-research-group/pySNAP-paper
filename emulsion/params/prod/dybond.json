@@ -1,0 +1,21 @@
+{
+    "nlist": "cell",
+    "thermo": "Thermo1",
+    "check_steps": 200,
+    "nearestNeighbor": true,
+    "specs": {
+        "RXNAB": {
+            "pair": ["patchA", "patchB"],
+            "bond": "Harmonic",
+            "bond_typename": "RXNAB",
+            "kon": 10.0,
+            "epsilon": "!vf_epsilon",
+            "koff": null,
+            "r0": 1.97,
+            "rmin": 1.5,
+            "rmax": 2.5,
+            "metropolis": true,
+            "self_avoid_chain": false
+        }
+    }
+}

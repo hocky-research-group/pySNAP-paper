@@ -1,0 +1,12 @@
+{
+    "trajectory": {
+        "class": "GSD",
+        "trigger": "gsd_period",
+        "filter": "all",
+        "options": {
+            "filename": "trajdump.gsd",
+            "dynamic": ["property", "momentum", "topology"],
+            "mode": "wb"
+        }
+    }
+}

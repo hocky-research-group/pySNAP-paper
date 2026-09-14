@@ -1,0 +1,17 @@
+{
+    "Thermo1":{  
+        "Thermo1":"The name of this compute. Every key in the top level dictionary",
+        "Thermo1":"should have a value defining a compute",
+
+        "class":"The class of the compute to be made",
+        "class":"ThermodynamicQuantities",
+
+        "filter":"The filter to be passed to the compute",
+        "filter":"all",
+
+        "options":"All other options that should be passed to this compute",
+        "options":{},
+        
+        "note":"A module key with a list value can also be specified as with bond/angle/pair", 
+        "note":"the defualt is hoomd.md.compute"}
+}

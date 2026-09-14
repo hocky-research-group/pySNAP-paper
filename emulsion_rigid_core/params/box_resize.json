@@ -1,0 +1,5 @@
+{
+	"eta":"!vf_eta",
+	"trigger": "resize_period",	
+	"t_ramp": 50000
+}

@@ -1,0 +1,11 @@
+{
+    "types":"NCangle holds the six arms of a nanocolloid at right angles.",
+    "types":["NCangle"],
+
+    "specs":{
+            "CosineSquared":{
+                "default_params": {"k":0,   "t0":3.1415},
+                "params": {"NCangle": {"k":300, "t0":1.570796327}}
+                          }
+            }
+        }

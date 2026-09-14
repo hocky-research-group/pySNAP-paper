@@ -1,0 +1,12 @@
+{
+    "cell": {
+        "cell": "the key to this dictionary. Sets the nlist name",
+        "class": "Cell",
+        "options": {
+            "buffer": 0.2,
+            "exclusions": [
+                "body"
+            ]
+        }
+    }
+}

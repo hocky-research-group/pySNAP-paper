@@ -1,0 +1,36 @@
+{
+    "ExpandedLJ": {
+        "ExpandedLJ":"The key to this dictionary, sets the hoomd pair class to be made",
+        "ExpandedLJ":"If any of the keys are not hoomd pair classes, an error with be thrown",
+
+        "module":"A list of modules leading to the pair class module relative to the hoomd module",
+        "module":"defaults to md pair if not provided",
+        "module": ["md","pair"],
+
+        "nlist_name":"The name of the nlist to be used (defined in nlist.json)",
+        "nlist_name":"cell",
+
+        "options":"Arguments to be passed to the class as part of class instantiation as kwargs,",
+        "options":"e.g. ExpandedLJ(cell, **options)",
+        "options": {"default_r_cut": 1.122462048309373, "mode":"shift"},
+
+        "default_params":"params for all particle pairs not defined in params below",
+        "default_params":{"epsilon":0,"sigma":0,"delta":0},
+
+        "params":"A dictionary with keys as pair names (often not useful hence the arbitrary P#), ",
+        "params":"values are a 3 component list with the first two as particle types ",
+        "params":"and the last a dictionary of params detailed in the hoomd docs.",
+        "params":"With only patchA and centerNC left there are three distinct pairs. delta",
+        "params":"shifts the interaction out to the particle surfaces: 0 for arm-arm,",
+        "params":"2 for arm-core (radii 0.5 + 2.5), 4 for core-core.",
+        "params": {
+            "P1":["patchA",  "patchA",  {"epsilon":1,"sigma":1,"delta":0}],
+            "P2":["patchA",  "centerNC",{"epsilon":1,"sigma":1,"delta":2}],
+            "P3":["centerNC","centerNC",{"epsilon":1,"sigma":1,"delta":4.0}]},
+
+        "rcuts":"Per-pair cutoff overrides; pairs not listed use options.default_r_cut.",
+        "rcuts":"Each is the WCA minimum 2^(1/6)*sigma shifted by the same delta as above.",
+        "rcuts": {"P2":["patchA",  "centerNC",3.122462048309373],
+                  "P3":["centerNC","centerNC",5.122462048309373]}
+    }
+}

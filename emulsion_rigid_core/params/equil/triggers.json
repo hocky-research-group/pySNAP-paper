@@ -1,0 +1,3 @@
+{
+    "resize_period": {"class": "Periodic", "composite": false, "options": {"period": 100}}
+}

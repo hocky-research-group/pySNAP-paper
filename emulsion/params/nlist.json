@@ -1,0 +1,11 @@
+{
+    "cell": {
+        "cell":"the key to this dictionary. Sets the nlist name",
+
+        "class":"sets the class of nlist to make, see hoomd docs for options",
+        "class":"Cell",
+
+        "options":"A dictionary that will pass all contents to the class as kwargs (class(**options))",
+        "options":{"buffer":0.2,
+"exclusions": []}}
+}

@@ -1,0 +1,26 @@
+{
+    "types": [
+        "centerC",
+        "anchor",
+        "patchA",
+        "patchB"
+    ],
+    "diameters": [
+        100,
+        1,
+        1,
+        1
+    ],
+    "mass": [
+        1000.0,
+        1,
+        1,
+        1
+    ],
+    "excluded_volume": [
+        true,
+        false,
+        false,
+        false
+    ]
+}

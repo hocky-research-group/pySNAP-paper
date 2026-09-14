@@ -1,0 +1,19 @@
+{
+    "types": [
+        "Radial"
+    ],
+    "specs": {
+        "CosineSquared": {
+            "default_params": {
+                "k": 0,
+                "t0": 3.14159
+            },
+            "params": {
+                "Radial": {
+                    "k": 10,
+                    "t0": 3.14159
+                }
+            }
+        }
+    }
+}

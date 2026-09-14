@@ -1,0 +1,5 @@
+{
+    "init_file":"Production restarts from the equilibrated configuration. The path",
+    "init_file":"resolves through the per-SPoint 'equil' symlink the workflow creates.",
+    "init_file":"equil/trajdump.gsd"
+}

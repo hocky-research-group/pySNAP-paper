@@ -1,0 +1,5 @@
+Multibond batch summary (tPNC5, time-averaged)
+Base directory: /projects/rps/gmh4/hockygroup/gmh4/projects/linked-gels/pysnap-paper/mixture/prod/spoints
+Frames averaged: 100
+Successful: 6
+Failed: 0

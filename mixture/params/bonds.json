@@ -1,0 +1,35 @@
+{
+    "types":"A list of strings detailing bond types",
+    "types":["MOL","NCbond","RXNAB"],
+
+    "specs":"This is a dictionary with keys of hoomd bond types and values",
+    "specs":"as dictionaries, if any key is not a hoomd bond type, an error will be thrown",
+    "specs":{
+        "FENEWCA":{
+            "module":"A list of modules leading to the bond class module relative to the hoomd module",
+            "module":"defaults to md bond if not provided",
+            "module":["md","bond"],
+
+            "table_file":"A path pointing to the file containing Table bond data (only for bond type Table)",
+            "table_file":"the file will be loaded with numpy.loadtxt (can be removed for non-tables)",
+            "table_file":null,
+
+            "default_params":"params for all bond types not specified in params",
+            "default_params": {"k":0.0,"r0":1.5,"epsilon":0.0,"sigma":1.0,"delta":0.0},
+
+            "params": "A dictionary with keys of bond types and values of dictionaries",
+            "params": "holding params specified in the hoomd docs",
+            "params": {"MOL"  :{"k":30.0,"r0":1.5,"epsilon":0.0,"sigma":1.0,"delta":0.0},
+                       "NCbond"  :{"k":30.0,"r0":1.5,"epsilon":0.0,"sigma":1.0,"delta":2}}
+        },
+        "Harmonic":{
+            "module":["md", "bond"],
+
+            "table_file":null,
+
+            "default_params": {"k":0.0,"r0":1.5},
+
+            "params": {"RXNAB": {"k":200.0,"r0":0.97}}
+        }
+    }
+}

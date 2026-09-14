@@ -1,0 +1,34 @@
+{
+    "types": [
+        "Tether",
+        "RXNAB",
+        "Ligand"
+    ],
+    "specs": {
+        "Harmonic": {
+            "module": [
+                "md",
+                "bond"
+            ],
+            "table_file": null,
+            "default_params": {
+                "k": 0.0,
+                "r0": 1.5
+            },
+            "params": {
+                "Tether": {
+                    "k": 100.0,
+                    "r0": 50.5
+                },
+                "Ligand": {
+                    "k": 100.0,
+                    "r0": 1.0
+                },
+                "RXNAB": {
+                    "k": 200.0,
+                    "r0": 1.97
+                }
+            }
+        }
+    }
+}

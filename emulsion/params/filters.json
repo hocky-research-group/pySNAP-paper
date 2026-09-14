@@ -1,0 +1,15 @@
+{
+    "all":{
+        "all":"Name of filter",
+
+        "class":"Filter class name",
+        "class":"All",
+
+        "composite":"Whether or not it's a composite filter (union, set difference, and",
+        "composite":"intersection are all composite filters)",
+        "composite":false,
+
+        "options":"Any addtional arguments to be passed when creating the filter as kwargs.",
+        "options":{}}
+
+}

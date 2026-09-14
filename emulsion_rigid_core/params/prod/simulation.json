@@ -1,0 +1,4 @@
+{
+    "init_file": "init_placed.gsd",
+    "continue_file": "trajdump.gsd"
+}

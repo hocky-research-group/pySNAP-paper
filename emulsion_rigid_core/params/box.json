@@ -1,0 +1,11 @@
+{
+    "dimensions": 3,
+    "box_length": 400.0,
+    "vol_frac": null,
+    "vol_frac_mols": [
+        "100C800p200cA",
+        "100C800p200cB"
+    ],
+    "placement_style": "simple_cubic",
+    "placement_order": "random"
+}

@@ -1,0 +1,41 @@
+{
+    "num_molecules":"Hard-coded in NC5: 2000 nanocolloids, the whole system.",
+    "num_molecules": 2000,
+
+    "particle_typeid":"Ordinals into particles.json >> types: patchA = 0, centerNC = 1.",
+    "particle_typeid":"One core surrounded by six reactive arms.",
+    "particle_typeid": [1,0,0,0,0,0,0],
+    "particle_positions": [[0,0,0],
+                           [ 3.12246,0,0],
+                           [-3.12246,0,0],
+                           [0, 3.12246,0],
+                           [0,-3.12246,0],
+                           [0,0, 3.12246],
+                           [0,0,-3.12246]],
+
+    "bond_typeid":"Ordinals into bonds.json >> types: NCbond = 0, RXNAB = 1.",
+    "bond_typeid":[0,0,0,0,0,0],
+    "bond_groups": [[0,1],
+                    [0,2],
+                    [0,3],
+                    [0,4],
+                    [0,5],
+                    [0,6]],
+
+    "angle_typeid":"Ordinals into angles.json >> types: NCangle = 0.",
+    "angle_typeid":[0,0,0,0,0,0,0,0,0,0,0,0],
+    "angle_groups": [[1,0,3],
+                     [1,0,4],
+                     [1,0,5],
+                     [1,0,6],
+                     [2,0,3],
+                     [2,0,4],
+                     [2,0,5],
+                     [2,0,6],
+                     [3,0,5],
+                     [3,0,6],
+                     [4,0,5],
+                     [4,0,6]],
+
+    "thermalize":false
+}

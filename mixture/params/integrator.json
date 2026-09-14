@@ -1,0 +1,18 @@
+{
+    "dt":"The amount of time to integrate for each step",
+    "dt":0.001,
+
+    "method":"The method to be used for integration",
+    "method":{
+        "class":"The hoomd method class to be made",
+        "class":"Langevin",
+
+        "filter":"The filter to be passed to the method",
+        "filter":"all",
+
+        "options":"The non-filter arguments to be passed to the method",
+        "options":{"default_gamma":0.1,"kT":1}
+    }
+}
+
+

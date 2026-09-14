@@ -1,0 +1,13 @@
+
+{
+    "types":["Cangle"],
+    
+    "specs":{
+            "CosineSquared":{
+                "default_params": {"k":0,   "t0":3.1415},
+                "params": {"Cangle": {"k":10, "t0":3.14159}}
+                          }
+            }
+        }
+
+    

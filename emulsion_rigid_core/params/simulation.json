@@ -1,0 +1,7 @@
+{
+    "seed": 42,
+    "random_seed": false,
+    "device": "GPU",
+    "init_file": "init.gsd",
+    "has_rigid_bodies": true
+}

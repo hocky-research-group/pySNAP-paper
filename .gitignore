@@ -1,0 +1,21 @@
+# Operating system and Python byproducts
+.DS_Store
+__pycache__/
+*.pyc
+
+# Trajectories are too large to version
+*.gsd
+# except the last frames Fig. 11B projects, a few hundred kB in all
+!figures/frames/rigid_D50_last.gsd
+!figures/frames/rigid_D100_last.gsd
+!figures/frames/rigid_D200_last.gsd
+
+# Directories a workflow run creates at the top of an example. Anchored to
+# depth two so that params/equil/, params/prod/, and results/data/ stay tracked.
+/*/.workflow/
+/*/data/
+/*/equil/
+/*/prod/
+
+# Run output written outside the tracked results
+/emulsion/colloid_D*_N*/
