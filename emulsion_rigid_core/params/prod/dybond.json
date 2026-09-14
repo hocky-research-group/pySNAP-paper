@@ -1,7 +1,7 @@
 {
     "nlist": "cell",
     "thermo": "Thermo1",
-    "check_steps": 200,
+    "trigger": 200,
     "nearestNeighbor": true,
     "specs": {
         "RXNAB": {
@@ -16,8 +16,8 @@
             "koff": null,
             "rmin": 1.5,
             "rmax": 2.5,
-            "metropolis": true,
-            "self_avoid_chain": false
+            "metropolisFlag": true,
+            "selfAvoidFlag": false
         }
     }
 }

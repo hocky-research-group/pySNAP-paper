@@ -4,7 +4,7 @@ Sec. IV B and Fig. 10 of the paper. Four-arm tetraPEG stars, each a central
 bead with four six-bead arms ending in a reactive `patchA` site, mixed with the
 six-patch colloids of the `NC/` example. Every site can bond to any other
 through the DyBond `RXNAB` reaction, including a site on the same molecule
-(`self_avoid_chain: false`). The total number of sites is fixed at 12 000:
+(`selfAvoidFlag: false`). The total number of sites is fixed at 12 000:
 `params/molecules/tpeg.json` sets the number of stars to 3000 − 1.5 `nc` for
 `nc` colloids. The colloid count is swept at η = 0.05 and a bond free energy of
 ε = 10 k<sub>B</sub>T, with k<sub>on</sub> = 10; the production driver derives

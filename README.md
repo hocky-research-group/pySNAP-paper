@@ -50,7 +50,7 @@ Glen M. Hocky (<hockyg@nyu.edu>).
 | [`emulsion_rigid_core/`](emulsion_rigid_core/) | Sec. IV C, Fig. 11, App. B, C | the droplets of `emulsion/`, with each droplet's anchors tethered to a rigid core of n coincident beads | as for `emulsion/` | D = 50, 100, 150, 200 with N = 100, 200, 400, 800 and n = N/4 |
 
 In every example the dynamic bonds form between reactive sites of the building
-blocks, and intramolecular bonding is permitted (`self_avoid_chain: false`).
+blocks, and intramolecular bonding is permitted (`selfAvoidFlag: false`).
 The off-rate is not set directly: each production driver derives it from the
 swept bond free energy as k<sub>off</sub> = k<sub>on</sub> exp(−ε).
 
@@ -125,6 +125,10 @@ which is how `params/prod/dybond.json` switches dynamic bonding on.
 | DyBond-v2 | <https://github.com/hocky-research-group/DyBond-v2> | `09aef76` |
 | pySNAP (`snap_workflow`, `snap_analyze`, `snap_simulate`) | <https://github.com/hocky-research-group/pySNAP> | `8d71990` |
 | HOOMD-blue | <https://github.com/glotzerlab/hoomd-blue> | 5.3.1, CUDA 12.8 build |
+
+The `params/prod/dybond.json` files use the dynamic-bond key names of pySNAP
+`111d58a` and later (`trigger`, `metropolisFlag`, `selfAvoidFlag`, and no `r0`,
+which DyBond-v2 `af24ffc` and later read from the bond potential).
 
 Built on Python 3.13 with gsd 5.0.1, numpy 2.5.3, scipy 1.18.1, matplotlib
 3.11.1, and networkx 3.6.1; see [INSTALL.md](INSTALL.md).
