@@ -88,7 +88,7 @@ def check_gpu_run():
 
     reaction = dybond.DyBond(
         name="A-B", bond=harmonic, kon=150.0, koff=50.0, rmin=0.5, rmax=1.3,
-        nameA="A", nameB="B", metropolisFlag=True, r0=1.0,
+        nameA="A", nameB="B", selfAvoidFlag=True, metropolisFlag=True,
     )
     updater = dybond.DyBondUpdater(
         trigger=hoomd.trigger.Periodic(1), nlist=hoomd.md.nlist.Cell(buffer=0.4),
