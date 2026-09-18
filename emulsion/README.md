@@ -89,8 +89,8 @@ into each production SPoint, which `params/prod/simulation.json` names as the
 production `init_file`. Its geometry is covered by
 `scripts/test_place_droplets.py` (`python -m unittest discover scripts`).
 
-Equilibration is 10^5 steps at `dt = 0.0005`, long enough for the 5×10⁴-step
-box-resize ramp to finish and the compressed system to settle. Production starts
+Equilibration is 2×10⁵ steps at `dt = 0.0005`: the 10⁵-step box-resize ramp, then
+as long again for the compressed system to settle. Production starts
 from the placed configuration and is 5×10⁵ steps with a GSD frame every 5000
 steps, i.e. 100 frames over 250 τ: the droplets begin in contact, so the whole
 run goes into forming and relaxing the ring.

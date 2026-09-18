@@ -20,9 +20,10 @@ Each droplet is:
 
 All bonds are harmonic, as in Mitra et al.
 
-> **Requires the `feat/partial-rigid-core` branch of pySNAP.** Rigidity was previously
-> all or nothing, which would have frozen the binders along with the core; a molecule
-> may now declare a rigid body of its first n constituents and leave the rest free.
+> **Requires pySNAP with partial rigid bodies** (`main` since `2c79072`, PR #3).
+> Rigidity was previously all or nothing, which would have frozen the binders along with
+> the core; a molecule may now declare a rigid body of its first n constituents and
+> leave the rest free.
 
 ## Why several tether beads
 
@@ -101,6 +102,18 @@ As in [`emulsion/`](../emulsion/), equilibration compresses the box to the targe
 packing fraction and leaves the droplets about half a box apart, so
 `scripts/place_droplets.py` moves them to contact before production rather than
 spending the run on diffusion.
+
+## Reproducing Fig. 11
+
+The figure's four geometries are D = 50, 100, 150, and 200 with P = 100, 200, 400,
+and 800 binders and n = P/4 tether beads; set `DIAMETER`, `NUM_PATCHES`, and
+`NUM_CORES` at the top of `scripts/setup_molecules.sh` for each. Equilibration is
+2×10⁵ steps. `params/prod/` holds the figure's production: 4×10⁷ steps
+(2×10⁴ τ at `dt = 0.0005`) with a GSD frame every 5×10⁴ steps, 800 frames, of which
+`analyze/outer_radius_vs_D.py` averages the last 50. A production job that reaches its
+wall time is marked `incomplete` and continues from its own trajectory when submitted
+again. The check of this model against [`emulsion/`](../emulsion/) (Appendix C of the
+paper) used 5×10⁵ production steps with a frame every 5000.
 
 ## Two things the parameters depend on
 
