@@ -38,9 +38,16 @@ with workflow.SPoint_Manager() as sm:
         spec.pop("epsilon", None)  # build_dybond does not understand 'epsilon'
         print(f"[{name}] kon={spec['kon']} koff={spec['koff']}")
 
+    # ---- DyBond temperature source: thermostat set kT or instantaneous kinetic T ----
+    # build_dybond does not understand 'use_set_temperature'; it is applied to the
+    # updater after the build.
+    use_set_temperature = bool(params["dybond"].pop("use_set_temperature", False))
+
     # ---- Build the full simulation (auto-adds the dybond updater) ----
     # (TPS is logged declaratively via params/loggers.json -> params/writers.json 'performance')
     sim, hoomd_objs = simulate.hoomd.build_simulation(params)
+    hoomd_objs["dybond"].use_set_temperature = use_set_temperature
+    print(f"DyBond use_set_temperature={use_set_temperature}")
 
     # ---- Optional: log KE/PE/pressure to a text file ----
     thermo_name = params["dybond"]["thermo"]

@@ -57,6 +57,14 @@ production stage runs with `params/prod/dybond.json`, `run_details.json`, and
 Production is 8×10⁷ steps at `dt = 0.001` with a GSD frame every 50 000 steps,
 i.e. 1 τ = 1000 steps, 50 τ per frame, and 1600 frames over 8×10⁴ τ.
 
+Each production frame also stores, as `log/dybond/RXNAB/events`, every
+formation and break of an `RXNAB` bond since the previous frame, at the sweep
+resolution (every 10 steps). The frames alone cannot resolve this: a bond that
+breaks and re-forms between two frames looks unbroken there.
+`scripts/prod/bond_events.py` defines the layout, records it, reads it back
+(checking that the events replay to every frame's bonds), and computes the
+continuous and intermittent bond correlation functions from it. Its tests: `python -m pytest scripts/prod/test_bond_events.py`.
+
 ## Analysis and results
 
 Requires `gsd`, `numpy`, `scipy`, `matplotlib`. All scripts take `--epsilon`,

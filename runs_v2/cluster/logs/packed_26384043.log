@@ -1,0 +1,65 @@
+node ga034.hpc.nyu.edu  gpu NVIDIA A100-SXM4-80GB  job 26384043
+experiments: emulsion/colloid_D50_N100 emulsion/colloid_D100_N200 emulsion/colloid_D150_N400 emulsion/colloid_D200_N800 emulsion_rigid_core/long_D50_N100_n25 emulsion_rigid_core/long_D100_N200_n50 emulsion_rigid_core/long_D150_N400_n100 emulsion_rigid_core/long_D200_N800_n200
+# pysnap_v2.ext3: copy of pysnap.ext3 with pySNAP and DyBond-v2 reinstalled 2026-12-12T00:45:26-05:00, job 26364505
+container_image /share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
+pySNAP    11f2128f54a15a37b816410d09f63eb09c3809ff
+DyBond-v2 b66ab471832c12bf1847a66c89e3a9610fb5bb2d
+HOOMD-blue 5.3.1
+conda packages: /scratch/gmh4/software/pysnap_v2.conda_explicit.txt
+pySNAP_paper_examples 8bde8b1
+MPS environment: pipe=/state/partition1/job-26384043/nvidia-mps log=/state/partition1/job-26384043/nvidia-log
+MPS processes on the node: 2377976 /usr/bin/nvidia-cuda-mps-control -d;2378014 nvidia-cuda-mps-server -server-uid 3176589 -control-daemon-uid 0;
+MPS: using the daemon already running on the node
+2026-12-12T06:50:12-05:00 emulsion/colloid_D50_N100: exit 0
+2026-12-12T06:51:01-05:00 GPU processes:
+Sat Dec 12 06:51:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:31:00.0 Off |                    0 |
+| N/A   32C    P0            131W /  500W |    3680MiB /  81920MiB |    100%   E. Process |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         2378014      C   nvidia-cuda-mps-server                   32MiB |
+|    0   N/A  N/A         2382247    M+C   python                                  564MiB |
+|    0   N/A  N/A         2384088    M+C   python                                  484MiB |
+|    0   N/A  N/A         2384331    M+C   python                                  482MiB |
+|    0   N/A  N/A         2384870    M+C   python                                  486MiB |
+|    0   N/A  N/A         2386471    M+C   python                                  490MiB |
+|    0   N/A  N/A         2387480    M+C   python                                  488MiB |
+|    0   N/A  N/A         2390110    M+C   python                                  506MiB |
++-----------------------------------------------------------------------------------------+
+2026-12-12T06:52:37-05:00 emulsion/colloid_D100_N200: exit 0
+2026-12-12T06:57:40-05:00 emulsion/colloid_D150_N400: exit 0
+2026-12-12T07:07:29-05:00 emulsion/colloid_D200_N800: exit 0
+2026-12-12T08:23:16-05:00 emulsion_rigid_core/long_D50_N100_n25: exit 0
+2026-12-12T08:23:16-05:00 emulsion_rigid_core/long_D100_N200_n50: exit 0
+2026-12-12T08:28:18-05:00 emulsion_rigid_core/long_D150_N400_n100: exit 0
+2026-12-12T08:35:40-05:00 emulsion_rigid_core/long_D200_N800_n200: exit 0
+status of every SPoint:
+  emulsion/colloid_D50_N100/equil/spoints/eta_0.08_nc_1: complete
+  emulsion/colloid_D50_N100/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion/colloid_D100_N200/equil/spoints/eta_0.08_nc_1: complete
+  emulsion/colloid_D100_N200/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion/colloid_D150_N400/equil/spoints/eta_0.08_nc_1: complete
+  emulsion/colloid_D150_N400/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion/colloid_D200_N800/equil/spoints/eta_0.08_nc_1: complete
+  emulsion/colloid_D200_N800/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D50_N100_n25/equil/spoints/eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D50_N100_n25/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D100_N200_n50/equil/spoints/eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D100_N200_n50/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D150_N400_n100/equil/spoints/eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D150_N400_n100/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D200_N800_n200/equil/spoints/eta_0.08_nc_1: complete
+  emulsion_rigid_core/long_D200_N800_n200/prod/spoints/epsilon_15.0_eta_0.08_nc_1: complete

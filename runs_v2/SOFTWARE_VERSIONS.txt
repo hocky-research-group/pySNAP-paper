@@ -1,0 +1,6 @@
+# pysnap_v2.ext3: copy of pysnap.ext3 with pySNAP and DyBond-v2 reinstalled 2026-12-12T00:45:26-05:00, job 26364505
+container_image /share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
+pySNAP    11f2128f54a15a37b816410d09f63eb09c3809ff
+DyBond-v2 b66ab471832c12bf1847a66c89e3a9610fb5bb2d
+HOOMD-blue 5.3.1
+conda packages: /scratch/gmh4/software/pysnap_v2.conda_explicit.txt

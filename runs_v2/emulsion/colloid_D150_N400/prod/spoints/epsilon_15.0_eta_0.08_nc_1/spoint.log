@@ -1,0 +1,127 @@
+[RXNAB] kon=10.0 koff=3.059023205018258e-06
+Filters:
+     all All
+         Options:  {}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 5000}
+
+     performance_period Periodic
+         Options:  {'period': 50000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.0005}
+     Method:  Langevin
+         Filter:  all
+         Options:  {'default_gamma': 0.01, 'kT': 1}
+         Gamma:
+             centerC :  1.5
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': []}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             centerC centerC {'epsilon': 1, 'sigma': 1, 'delta': 149.0}
+             centerC anchor {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             centerC patchA {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             centerC patchB {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             anchor anchor {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchB patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+         Specified rcuts:
+             centerC centerC 150.1224620483094
+             centerC anchor 75.62246204830937
+             centerC patchA 75.62246204830937
+             centerC patchB 75.62246204830937
+
+Bonds:
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             RXNAB   {'k': 200.0, 'r0': 1.97}
+             Cbond   {'k': 100.0, 'r0': 75.5}
+             Ligand   {'k': 100.0, 'r0': 1.0}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.1415}
+         Specified parameters:
+             Cangle   {'k': 10, 't0': 3.14159}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Dybond:
+     nlist: cell
+     thermo: Thermo1
+     trigger: 100
+     nearestNeighbor: True
+
+     RXNAB :
+         Pair: ['patchA', 'patchB']
+         Bond: Harmonic
+         Parameters:
+             kon: 10.0
+             koff: 3.059023205018258e-06
+             bond_typename: RXNAB
+             rmin: 1.5
+             rmax: 2.5
+             metropolisFlag: True
+             selfAvoidFlag: False
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     performance Table
+         Options:  {}
+         trigger:  performance_period
+         logger:  performance
+
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+DyBond use_set_temperature=True
+Running production (dynamic bonding) for 500000 steps...
+Simulation.timestep  Simulation.tps 
+      250000          1.07277e+03   
+      300000          1.08622e+03   
+      350000          1.09092e+03   
+      400000          1.09679e+03   
+      450000          1.09903e+03   
+      500000          1.10051e+03   
+      550000          1.10149e+03   
+      600000          1.10227e+03   
+      650000          1.10306e+03   
+      700000          1.10367e+03   
+Production completed successfully!
+Final timestep: 700000

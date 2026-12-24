@@ -372,12 +372,16 @@ def place_file(input_path, output_path, gap, contacts, verbose=True):
 def default_gap(params_dir="params"):
     """Return the DyBond bond rest length, the natural distance to leave at contact.
 
-    params_dir: the experiment's params directory, holding prod/dybond.json.
+    DyBond takes the rest length from the bond potential it forms, so the value is read
+    from bonds.json for the first reaction's bond potential and bond type.
+
+    params_dir: the experiment's params directory, holding prod/dybond.json and bonds.json.
     """
-    path = os.path.join(params_dir, "prod", "dybond.json")
-    with open(path) as f:
-        specs = json.load(f)["specs"]
-    return float(next(iter(specs.values()))["r0"])
+    with open(os.path.join(params_dir, "prod", "dybond.json")) as f:
+        reaction = next(iter(json.load(f)["specs"].values()))
+    with open(os.path.join(params_dir, "bonds.json")) as f:
+        potential = json.load(f)["specs"][reaction["bond"]]
+    return float(potential["params"][reaction["bond_typename"]]["r0"])
 
 
 def main():

@@ -8,7 +8,7 @@
 # wrapper, where singularity is neither present nor wanted: inside, just run python.
 set -euo pipefail
 IMG=/share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
-OVERLAY=/scratch/gmh4/software/pysnap.ext3
+OVERLAY=/scratch/gmh4/software/pysnap_v2.ext3
 
 if [ -f /ext3/env.sh ]; then
     source /ext3/env.sh

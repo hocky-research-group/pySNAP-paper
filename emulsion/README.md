@@ -1,6 +1,6 @@
 # DNA-coated emulsion droplets
 
-Sec. IV C, Fig. 11, and Appendix B of the paper, reproducing the droplets with
+Sec. IV C and Fig. 11 of the paper and Sec. S4 of its Supplemental Material, reproducing the droplets with
 mobile binders of Mitra et al., Soft Matter 19, 4223 (2023). Each droplet is a
 Fibonacci-sphere particle: a `centerC` core of diameter D, N surface anchors,
 and N binders one ligand length further out, in complementary A and B variants

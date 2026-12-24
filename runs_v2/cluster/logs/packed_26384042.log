@@ -1,0 +1,53 @@
+node ga023.hpc.nyu.edu  gpu NVIDIA A100-SXM4-80GB  job 26384042
+experiments: mixture
+# pysnap_v2.ext3: copy of pysnap.ext3 with pySNAP and DyBond-v2 reinstalled 2026-12-12T00:45:26-05:00, job 26364505
+container_image /share/apps/images/cuda12.8.1-cudnn9.8.0-ubuntu24.04.2.sif
+pySNAP    11f2128f54a15a37b816410d09f63eb09c3809ff
+DyBond-v2 b66ab471832c12bf1847a66c89e3a9610fb5bb2d
+HOOMD-blue 5.3.1
+conda packages: /scratch/gmh4/software/pysnap_v2.conda_explicit.txt
+pySNAP_paper_examples 8bde8b1
+MPS environment: pipe=/state/partition1/job-26384042/nvidia-mps log=/state/partition1/job-26384042/nvidia-log
+MPS processes on the node: 2111620 /usr/bin/nvidia-cuda-mps-control -d;2111631 nvidia-cuda-mps-server -server-uid 3176589 -control-daemon-uid 0;
+MPS: using the daemon already running on the node
+2026-12-12T06:51:01-05:00 GPU processes:
+Sat Dec 12 06:51:01 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100-SXM4-80GB          On  |   00000000:4B:00.0 Off |                    0 |
+| N/A   38C    P0            233W /  500W |    6804MiB /  81920MiB |    100%   E. Process |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A         2111631      C   nvidia-cuda-mps-server                   32MiB |
+|    0   N/A  N/A         2125692    M+C   python                                 1822MiB |
+|    0   N/A  N/A         2126442    M+C   python                                 1418MiB |
+|    0   N/A  N/A         2126772    M+C   python                                 1326MiB |
+|    0   N/A  N/A         2127740    M+C   python                                 1072MiB |
+|    0   N/A  N/A         2128864    M+C   python                                  500MiB |
+|    0   N/A  N/A         2129539    M+C   python                                  490MiB |
++-----------------------------------------------------------------------------------------+
+2026-12-12T14:40:06-05:00 mixture: exit 0
+status of every SPoint:
+  mixture/equil/spoints/eta_0.05_nc_1200: complete
+  mixture/equil/spoints/eta_0.05_nc_1600: complete
+  mixture/equil/spoints/eta_0.05_nc_1800: complete
+  mixture/equil/spoints/eta_0.05_nc_2000: complete
+  mixture/equil/spoints/eta_0.05_nc_400: complete
+  mixture/equil/spoints/eta_0.05_nc_800: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_1200: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_1600: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_1800: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_2000: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_400: complete
+  mixture/prod/spoints/epsilon_10.0_eta_0.05_nc_800: complete

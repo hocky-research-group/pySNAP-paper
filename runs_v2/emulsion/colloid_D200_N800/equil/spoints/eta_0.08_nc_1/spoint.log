@@ -1,0 +1,113 @@
+INFO:    FUSE2FS (3): Warning: Mounting unchecked fs, running e2fsck is recommended.
+Generating initial system configuration...
+Placing 1 200C800As in a simple cubic lattice
+Placing 1 200C800Bs in a simple cubic lattice
+init.gsd created (139927 bytes)
+Building HOOMD simulation (integrator, forces, writers)...
+Filters:
+     all All
+         Options:  {}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 10000}
+
+     performance_period Periodic
+         Options:  {'period': 100000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.0005}
+     Method:  Langevin
+         Filter:  all
+         Options:  {'default_gamma': 0.01, 'kT': 1}
+         Gamma:
+             centerC :  2.0
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': []}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             centerC centerC {'epsilon': 1, 'sigma': 1, 'delta': 199.0}
+             centerC anchor {'epsilon': 1, 'sigma': 1, 'delta': 99.5}
+             centerC patchA {'epsilon': 1, 'sigma': 1, 'delta': 99.5}
+             centerC patchB {'epsilon': 1, 'sigma': 1, 'delta': 99.5}
+             anchor anchor {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchB patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+         Specified rcuts:
+             centerC centerC 200.1224620483094
+             centerC anchor 100.62246204830937
+             centerC patchA 100.62246204830937
+             centerC patchB 100.62246204830937
+
+Bonds:
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             RXNAB   {'k': 200.0, 'r0': 1.97}
+             Cbond   {'k': 100.0, 'r0': 100.5}
+             Ligand   {'k': 100.0, 'r0': 1.0}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.1415}
+         Specified parameters:
+             Cangle   {'k': 10, 't0': 3.14159}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     performance Table
+         Options:  {}
+         trigger:  performance_period
+         logger:  performance
+
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+Starting FIRE minimization...
+Minimization finished.
+Applying box resize during equilibration...
+Initial box: Lx=800.0, Ly=800.0, Lz=800.0
+Target packing fraction eta: 0.08
+Target box length: [np.float64(471.34930674005744), np.float64(471.34930674005744), np.float64(471.34930674005744)]
+Box resize updater added with a 100000-step ramp
+Running equilibration for 200000 steps...
+Simulation.timestep  Simulation.tps 
+      100000           571.55232    
+      200000           571.61205    
+Final box after resize: Lx=471.34930674005744, Ly=471.34930674005744, Lz=471.34930674005744
+Equilibration completed successfully!
+Final timestep: 200300

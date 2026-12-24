@@ -1,0 +1,114 @@
+INFO:    FUSE2FS (3): Warning: Mounting unchecked fs, running e2fsck is recommended.
+Generating initial system configuration...
+Placing 1200 NCs in a simple cubic lattice
+Placing 1200 tpegs in a simple cubic lattice
+init.gsd created (1531885 bytes)
+Building HOOMD simulation (integrator, forces, writers)...
+Filters:
+     all All
+         Options:  {}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 10000}
+
+     performance_period Periodic
+         Options:  {'period': 100000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.001}
+     Method:  Langevin
+         Filter:  all
+         Options:  {'default_gamma': 0.1, 'kT': 1}
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': []}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             center center {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             center monomer {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             center patchA {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             center centerNC {'epsilon': 1, 'sigma': 1, 'delta': 2}
+             monomer patchA {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             monomer centerNC {'epsilon': 1, 'sigma': 1, 'delta': 2}
+             monomer monomer {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             centerNC centerNC {'epsilon': 1, 'sigma': 1, 'delta': 4.0}
+             patchA centerNC {'epsilon': 1, 'sigma': 1, 'delta': 2}
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0}
+         Specified rcuts:
+             center centerNC 3.122462048309373
+             monomer centerNC 3.122462048309373
+             centerNC centerNC 5.122462048309373
+             patchA centerNC 3.122462048309373
+
+Bonds:
+     FENEWCA :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5, 'epsilon': 0.0, 'sigma': 1.0, 'delta': 0.0}
+         Specified parameters:
+             MOL   {'k': 30.0, 'r0': 1.5, 'epsilon': 0.0, 'sigma': 1.0, 'delta': 0.0}
+             NCbond   {'k': 30.0, 'r0': 1.5, 'epsilon': 0.0, 'sigma': 1.0, 'delta': 2}
+
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             RXNAB   {'k': 200.0, 'r0': 0.97}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.1415}
+         Specified parameters:
+             NCangle   {'k': 300, 't0': 1.570796327}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+Starting FIRE minimization...
+Minimization finished.
+Applying box resize during equilibration...
+Initial box: Lx=180.0, Ly=180.0, Lz=180.0
+Target packing fraction eta: 0.05
+Target box length: [np.float64(125.1540248706816), np.float64(125.1540248706816), np.float64(125.1540248706816)]
+Box resize updater added with a 100000-step ramp
+Running equilibration for 500000 steps...
+Simulation.timestep  Simulation.tps  Simulation.walltime
+      100000          5.88058e+03         16.93692      
+      200000          4.31495e+03         46.25751      
+      300000          3.72509e+03         80.42726      
+      400000          3.48329e+03         114.71880     
+      500000          3.35332e+03         148.98631     
+Final box after resize: Lx=125.1540248706816, Ly=125.1540248706816, Lz=125.1540248706816
+Equilibration completed successfully!
+Final timestep: 500400

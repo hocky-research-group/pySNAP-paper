@@ -1,0 +1,205 @@
+[RXNAB] kon=10.0 koff=3.059023205018258e-06
+Filters:
+     all All
+         Options:  {}
+
+     integrated Rigid
+         Options:  {'flags': ('center', 'free')}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 50000}
+
+     performance_period Periodic
+         Options:  {'period': 500000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.0005}
+     Method:  Langevin
+         Filter:  integrated
+         Options:  {'default_gamma': 0.01, 'kT': 1}
+         Gamma:
+             centerC :  1.5
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': ['body']}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             centerC centerC {'epsilon': 1, 'sigma': 1, 'delta': 149.0}
+             centerC anchor {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             centerC patchA {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             centerC patchB {'epsilon': 1, 'sigma': 1, 'delta': 74.5}
+             anchor anchor {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchB patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+         Specified rcuts:
+             centerC centerC 150.1224620483094
+             centerC anchor 75.62246204830937
+             centerC patchA 75.62246204830937
+             centerC patchB 75.62246204830937
+             centerC tether 0.0
+             tether tether 0.0
+             tether anchor 0.0
+             tether patchA 0.0
+             tether patchB 0.0
+
+Bonds:
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             Tether   {'k': 100.0, 'r0': 75.5}
+             Ligand   {'k': 100.0, 'r0': 1.0}
+             RXNAB   {'k': 200.0, 'r0': 1.97}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.14159}
+         Specified parameters:
+             Radial   {'k': 10, 't0': 3.14159}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Dybond:
+     nlist: cell
+     thermo: Thermo1
+     trigger: 100
+     nearestNeighbor: True
+
+     RXNAB :
+         Pair: ['patchA', 'patchB']
+         Bond: Harmonic
+         Parameters:
+             kon: 10.0
+             koff: 3.059023205018258e-06
+             bond_typename: RXNAB
+             rmin: 1.5
+             rmax: 2.5
+             metropolisFlag: True
+             selfAvoidFlag: False
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     performance Table
+         Options:  {}
+         trigger:  performance_period
+         logger:  performance
+
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+DyBond use_set_temperature=True
+Running production (dynamic bonding) for 40000000 steps...
+Simulation.timestep  Simulation.tps 
+      500000          6.14965e+03   
+      1000000         6.03958e+03   
+      1500000         6.12042e+03   
+      2000000         6.18689e+03   
+      2500000         6.24015e+03   
+      3000000         6.27408e+03   
+      3500000         6.29800e+03   
+      4000000         6.31731e+03   
+      4500000         6.34575e+03   
+      5000000         6.36916e+03   
+      5500000         6.38833e+03   
+      6000000         6.40374e+03   
+      6500000         6.41768e+03   
+      7000000         6.42974e+03   
+      7500000         6.43952e+03   
+      8000000         6.44911e+03   
+      8500000         6.46112e+03   
+      9000000         6.47210e+03   
+      9500000         6.48184e+03   
+     10000000         6.49039e+03   
+     10500000         6.49793e+03   
+     11000000         6.50458e+03   
+     11500000         6.51069e+03   
+     12000000         6.51629e+03   
+     12500000         6.52113e+03   
+     13000000         6.52554e+03   
+     13500000         6.52950e+03   
+     14000000         6.53326e+03   
+     14500000         6.53669e+03   
+     15000000         6.53980e+03   
+     15500000         6.54290e+03   
+     16000000         6.54569e+03   
+     16500000         6.54815e+03   
+     17000000         6.55063e+03   
+     17500000         6.55280e+03   
+     18000000         6.55507e+03   
+     18500000         6.55707e+03   
+     19000000         6.55914e+03   
+     19500000         6.56107e+03   
+     20000000         6.56301e+03   
+     20500000         6.56482e+03   
+     21000000         6.56647e+03   
+     21500000         6.56807e+03   
+     22000000         6.56960e+03   
+     22500000         6.57105e+03   
+     23000000         6.57248e+03   
+     23500000         6.57372e+03   
+     24000000         6.57480e+03   
+     24500000         6.57603e+03   
+     25000000         6.57731e+03   
+     25500000         6.57853e+03   
+     26000000         6.57968e+03   
+     26500000         6.58070e+03   
+     27000000         6.58166e+03   
+     27500000         6.58255e+03   
+     28000000         6.58322e+03   
+     28500000         6.58408e+03   
+     29000000         6.58505e+03   
+     29500000         6.58592e+03   
+     30000000         6.58675e+03   
+     30500000         6.58744e+03   
+     31000000         6.58807e+03   
+     31500000         6.58877e+03   
+     32000000         6.58941e+03   
+     32500000         6.59007e+03   
+     33000000         6.59071e+03   
+     33500000         6.59131e+03   
+     34000000         6.59203e+03   
+     34500000         6.59270e+03   
+     35000000         6.59343e+03   
+     35500000         6.59418e+03   
+     36000000         6.59491e+03   
+     36500000         6.59561e+03   
+     37000000         6.59626e+03   
+     37500000         6.59744e+03   
+     38000000         6.59849e+03   
+     38500000         6.60215e+03   
+     39000000         6.60637e+03   
+     39500000         6.61048e+03   
+     40000000         6.61461e+03   
+Production completed successfully!
+Final timestep: 40200000

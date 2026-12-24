@@ -1,0 +1,102 @@
+Generating initial system configuration...
+Placing 2000 NCs in a simple cubic lattice
+init.gsd created (725460 bytes)
+Building HOOMD simulation (integrator, forces, writers)...
+Filters:
+     all All
+         Options:  {}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 10000}
+
+     performance_period Periodic
+         Options:  {'period': 100000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.001}
+     Method:  Langevin
+         Filter:  all
+         Options:  {'default_gamma': 0.1, 'kT': 1}
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': []}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0}
+             patchA centerNC {'epsilon': 1, 'sigma': 1, 'delta': 2}
+             centerNC centerNC {'epsilon': 1, 'sigma': 1, 'delta': 4.0}
+         Specified rcuts:
+             patchA centerNC 3.122462048309373
+             centerNC centerNC 5.122462048309373
+
+Bonds:
+     FENEWCA :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5, 'epsilon': 0.0, 'sigma': 1.0, 'delta': 0.0}
+         Specified parameters:
+             NCbond   {'k': 30.0, 'r0': 1.5, 'epsilon': 0.0, 'sigma': 1.0, 'delta': 2}
+
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             RXNAB   {'k': 200.0, 'r0': 0.97}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.1415}
+         Specified parameters:
+             NCangle   {'k': 300, 't0': 1.570796327}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+Starting FIRE minimization...
+Minimization finished.
+Applying box resize during equilibration...
+Initial box: Lx=180.0, Ly=180.0, Lz=180.0
+Target packing fraction eta: 0.05
+Target box length: [np.float64(139.9941763586916), np.float64(139.9941763586916), np.float64(139.9941763586916)]
+Box resize updater added with a 100000-step ramp
+Running equilibration for 500000 steps...
+Simulation.timestep  Simulation.tps  Simulation.walltime
+      100000          1.09345e+04          9.12697      
+      200000          1.10102e+04         18.14679      
+      300000          1.10378e+04         27.16100      
+      400000          1.10536e+04         36.16911      
+      500000          1.10614e+04         45.18409      
+Final box after resize: Lx=139.9941763586916, Ly=139.9941763586916, Lz=139.9941763586916
+Equilibration completed successfully!
+Final timestep: 500200

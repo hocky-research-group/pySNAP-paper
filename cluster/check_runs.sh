@@ -20,7 +20,7 @@ set -uo pipefail
 
 EXAMPLE=${1:?usage: check_runs.sh <example dir> [stage] [python]}
 STAGE=${2:-prod}
-PYTHON=${3:-/scratch/gmh4/software/pysnap_python.sh}
+PYTHON=${3:-/scratch/gmh4/software/pysnap_v2_python.sh}
 
 cd "$EXAMPLE" || exit 1
 echo "=== $EXAMPLE/$STAGE"

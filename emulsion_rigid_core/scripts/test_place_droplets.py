@@ -10,7 +10,7 @@ import unittest
 import numpy as np
 
 from place_droplets import (closest_binder_pair, contact_distances, contact_separation,
-                            droplet_members, minimum_safe_separation, place,
+                            default_gap, droplet_members, minimum_safe_separation, place,
                             place_at_bonding_distance, worst_margin, wrap_into_box)
 
 #: A droplet as the generator writes it: the core first, then anchors, then binders.
@@ -408,6 +408,17 @@ class ContactDistancesTest(unittest.TestCase):
         types = ["anchor", "centerC", "patchA", "patchB"]
         expected = {tuple(sorted((a, b))) for a in types for b in types}
         self.assertEqual(set(contacts), expected)
+
+
+class DefaultGapTest(unittest.TestCase):
+    """The default gap is the rest length of the bond DyBond forms, from the shipped params."""
+
+    def setUp(self):
+        self.params = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                   os.pardir, "params")
+
+    def test_the_gap_is_the_rest_length_of_the_dynamic_bond(self):
+        self.assertAlmostEqual(default_gap(self.params), 1.97)
 
 
 if __name__ == "__main__":

@@ -195,19 +195,44 @@ def nc_bond_fraction(ax):
 
 
 def nc_bond_correlation(ax):
-    """Panel B: the bond correlation function."""
+    """Panel B: the bond correlation C(t), the continuous C_c(t) and exp(-k_off t).
+
+    C(t) counts a bond present after t even if it broke and re-formed in between;
+    C_c(t), from every formation and break in the production event logs
+    (NC/analyze/bondcorr_events_kon.py), counts only bonds that never broke.
+    """
+    from matplotlib.lines import Line2D
+
     data = np.load(NC / "results" / "data" / "bondcorr_kon.npz")
+    events = np.load(NC / "results" / "bondcorr_events" / "bondcorr_events_kon.npz")
     for colour, kon in zip(SWEEP_COLOURS, KON_VALUES):
         k = key(kon)
-        ax.plot(data[f"t_tau_{k}"], data[f"C_{k}"], color=colour,
+        t_frames = data[f"t_tau_{k}"]
+        ax.plot(t_frames, data[f"C_{k}"], color=colour,
                 label=rf"$k_\\mathrm{{on}} = {kon:g}$")
+        # Event lags reach down to one sweep; from 1 tau they show all of C_c's decay.
+        t = events[f"{k}_t"]
+        shown = (t >= 1.0) & (t <= t_frames.max())
+        ax.plot(t[shown], events[f"{k}_Cc_patch"][shown], "--", color=colour)
+        # exp(-k_off t) as sparse markers: drawn as a line it would hide C_c beneath it.
+        k_off = float(events[f"{k}_koff"])
+        marks = np.geomspace(0.05 / k_off, 3.0 / k_off, 7)
+        ax.plot(marks, np.exp(-k_off * marks), "o", ms=2.5, mfc="none", mew=0.6,
+                color=colour)
     ax.set_xscale("log")
+    ax.set_xlim(1.0, t_frames.max() * 1.2)
     ax.set_xlabel(r"$t\\ (\\tau)$")
-    ax.set_ylabel(r"$C(t)$")
+    ax.set_ylabel("bond correlation")
     ax.set_ylim(0, 1.02)
     ax.yaxis.set_major_locator(MultipleLocator(0.2))
     ax.yaxis.set_minor_locator(MultipleLocator(0.1))
-    ax.legend(loc="lower left")
+    ax.add_artist(ax.legend(loc="lower left"))
+    styles = [Line2D([], [], color="0.3", ls="-", label=r"$C(t)$"),
+              Line2D([], [], color="0.3", ls="--", label=r"$C_\\mathrm{c}(t)$"),
+              Line2D([], [], color="0.3", ls="none", marker="o", ms=2.5, mfc="none",
+                     mew=0.6, label=r"$e^{-k_\\mathrm{off} t}$")]
+    # Tight spacing keeps it above the k_on = 2 curve in the upper right.
+    ax.legend(handles=styles, loc="upper right", labelspacing=0.2, borderaxespad=0.2)
     panel_label(ax, "B")
 
 
@@ -552,15 +577,17 @@ def ring_geometry(ax):
                 **label)
     ax.annotate("$O$", left, textcoords="offset points", xytext=(-6, -7), ha="center",
                 color=grey, **label)
-    ax.annotate("$F$", f, textcoords="offset points", xytext=(3, 2), color=red, **label)
+    ax.annotate("$F$", f, textcoords="offset points", xytext=(2, -3), ha="left", va="top",
+                color=red, **label)
     # R + 1.5 set just outside the hypotenuse, parallel to it, towards P and clear of O.
     angle = np.arctan2(r, x_p)
     normal = np.array([-np.sin(angle), np.cos(angle)])
     anchor = left + 0.45 * (p - left) + 0.3 * normal
     ax.text(*anchor, r"$R+1.5$", rotation=np.degrees(angle), rotation_mode="anchor",
             ha="center", va="bottom", color=red, **label)
-    # The two lengths along the axis sit at different heights so they cannot collide.
-    ax.text(0.5 * (left[0] + f[0]), -1.7, r"$R+\\delta-\\ell$", ha="center", va="top",
+    # Everything named along the axis hangs just under it, spaced far enough apart
+    # along it that the labels do not collide.
+    ax.text(0.5 * (left[0] + f[0]), -0.25, r"$R+\\delta-\\ell$", ha="center", va="top",
             color=red, **label)
     ax.text(f[0] + 0.22, 0.5 * r, r"$r$", ha="left", va="center", color=red, **label)
     ax.text(0.5 * (p[0] + p_other[0]), r + 0.2, r"$2\\ell$", ha="center", va="bottom",
@@ -655,7 +682,7 @@ save(fig, OUTPUT / "droplet.pdf")
 display(Image(filename=str(OUTPUT / "droplet.png")))
 """),
     md("""
-## Appendix figure — throughput of the rigid-core droplets
+## Fig. S2 — throughput of the rigid-core droplets
 
 Time steps per second against the number of tether beads per droplet, for two droplets
 of diameter 100 with 800 binding sites each, on one L40S. Reads
@@ -723,7 +750,7 @@ display(Image(filename=str(OUTPUT / "rigid_core_benchmark.png")))
 ## What was written
 
 The PDFs go into `figures/output/`, named as the manuscript includes them:
-`NCsim.pdf`, `composite.pdf`, `droplet.pdf`, and the appendix's `rigid_core_benchmark.pdf`.
+`NCsim.pdf`, `composite.pdf`, `droplet.pdf`, and `rigid_core_benchmark.pdf` (Fig. S2 of the Supplemental Material).
 """),
     code("""
 for pdf in sorted(OUTPUT.glob("*.pdf")):

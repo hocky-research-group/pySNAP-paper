@@ -1,7 +1,7 @@
 # stage=prod n_tail_frames=50 n_tail_used=50 top_count=5
-# fit r_outer = c * sqrt(D), c = 1.52618
+# fit r_outer = c * sqrt(D), c = 1.51651
 # D nc epsilon eta pair_index pair_label r_outer r_outer_std
-50 1 15 0.08 1 mol0(A)-mol1(B) 11.1913 0.437656
-100 1 15 0.08 1 mol0(A)-mol1(B) 15.18 0.785738
-150 1 15 0.08 1 mol0(A)-mol1(B) 19.0497 0.858211
-200 1 15 0.08 1 mol0(A)-mol1(B) 21.1315 0.86322
+50 1 15 0.08 1 mol0(A)-mol1(B) 11.2508 0.420082
+100 1 15 0.08 1 mol0(A)-mol1(B) 15.507 0.617199
+150 1 15 0.08 1 mol0(A)-mol1(B) 18.4292 1.00081
+200 1 15 0.08 1 mol0(A)-mol1(B) 21.0661 0.974297

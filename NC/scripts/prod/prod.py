@@ -4,6 +4,8 @@ import hoomd
 import hoomd.write
 import numpy as np
 
+import bond_events
+
 
 # A function without arguments can be passed to help save the current iteration
 def save_data():
@@ -42,8 +44,15 @@ with workflow.SPoint_Manager() as sm:
         spec.pop("epsilon", None)  # build_dybond does not understand 'epsilon'
         print(f"[{name}] kon={spec['kon']} koff={spec['koff']}")
 
+    # ---- DyBond temperature source: thermostat set kT or instantaneous kinetic T ----
+    # build_dybond does not understand 'use_set_temperature'; it is applied to the
+    # updater after the build.
+    use_set_temperature = bool(params["dybond"].pop("use_set_temperature", False))
+
     # ---- Build the full simulation (auto-adds the dybond updater) ----
     sim, hoomd_objs = simulate.hoomd.build_simulation(params)
+    hoomd_objs["dybond"].use_set_temperature = use_set_temperature
+    print(f"DyBond use_set_temperature={use_set_temperature}")
 
     # ---- Performance / TPS log (prints to stdout -> spoint.log) ----
     perf_logger = hoomd.logging.Logger(categories=["scalar"])
@@ -75,6 +84,13 @@ with workflow.SPoint_Manager() as sm:
                     buffering=1),
     )
     sim.operations.writers.append(thermo_table)
+
+    # ---- Dynamic-bond events: every formation and break, stored in the trajectory ----
+    # An updater after DyBond, on its trigger, buffers each sweep's events; the
+    # trajectory writer stores the buffer with each frame as log/dybond/RXNAB/events.
+    bond_events.attach_event_log(sim, hoomd_objs["dybond"],
+                                 hoomd_objs["writers"]["trajectory"], "RXNAB")
+    print("DyBond events: log/" + "/".join(bond_events.LOG_NAME) + " in trajdump.gsd")
 
     # ---- Run production ----
     run_params = params["run_details"]

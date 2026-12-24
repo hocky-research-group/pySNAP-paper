@@ -33,6 +33,8 @@ STAGES = [("equil", ["rep"], []),
           ("prod", ["rep", "epsilon", "kon"], ["equil"])]
 SWEEP = {"rep": [0], "epsilon": [8.0], "kon": [2.0, 10.0, 50.0]}
 DRIVERS = {"equil": "scripts/equil/equil.py", "prod": "scripts/prod/prod.py"}
+# Modules a driver imports, copied beside it in the stage directory.
+DRIVER_MODULES = {"prod": ["scripts/prod/bond_events.py"]}
 
 
 def install_stage(stage, driver, python_path, account):
@@ -46,6 +48,8 @@ def install_stage(stage, driver, python_path, account):
             or None to leave it unset.
     """
     shutil.copy(driver, os.path.join(stage, f"{stage}.py"))
+    for module in DRIVER_MODULES.get(stage, []):
+        shutil.copy(module, stage)
     with open(os.path.join("scripts", stage, "env.json")) as f:
         env = json.load(f)
     env["python_path"] = python_path

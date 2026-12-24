@@ -1,0 +1,121 @@
+INFO:    FUSE2FS (3): Warning: Mounting unchecked fs, running e2fsck is recommended.
+Generating initial system configuration...
+Placing 1 100C200p50cAs in a simple cubic lattice
+Placing 1 100C200p50cBs in a simple cubic lattice
+init.gsd created (55967 bytes)
+Building HOOMD simulation (integrator, forces, writers)...
+Filters:
+     all All
+         Options:  {}
+
+     integrated Rigid
+         Options:  {'flags': ('center', 'free')}
+
+Triggers:
+     gsd_period Periodic
+         Options:  {'period': 10000}
+
+     performance_period Periodic
+         Options:  {'period': 100000}
+
+     resize_period Periodic
+         Options:  {'period': 100}
+
+     dynamics_period Periodic
+         Options:  {'period': 500}
+
+Integrator:
+     Options:  {'dt': 0.0005}
+     Method:  Langevin
+         Filter:  integrated
+         Options:  {'default_gamma': 0.01, 'kT': 1}
+         Gamma:
+             centerC :  1.0
+
+Neighbor Lists:
+     cell Cell
+         Options:  {'buffer': 0.2, 'exclusions': ['body']}
+
+Pair Potentials:
+     ExpandedLJ :
+         Options:
+             {'default_r_cut': 1.122462048309373, 'mode': 'shift'}
+         Default parameters:
+             {'epsilon': 0, 'sigma': 0, 'delta': 0}
+         Specified parameters:
+             centerC centerC {'epsilon': 1, 'sigma': 1, 'delta': 99.0}
+             centerC anchor {'epsilon': 1, 'sigma': 1, 'delta': 49.5}
+             centerC patchA {'epsilon': 1, 'sigma': 1, 'delta': 49.5}
+             centerC patchB {'epsilon': 1, 'sigma': 1, 'delta': 49.5}
+             anchor anchor {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             anchor patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchA {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchA patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+             patchB patchB {'epsilon': 1, 'sigma': 1, 'delta': 0.0}
+         Specified rcuts:
+             centerC centerC 100.12246204830937
+             centerC anchor 50.62246204830937
+             centerC patchA 50.62246204830937
+             centerC patchB 50.62246204830937
+             centerC tether 0.0
+             tether tether 0.0
+             tether anchor 0.0
+             tether patchA 0.0
+             tether patchB 0.0
+
+Bonds:
+     Harmonic :
+         Default parameters:
+             {'k': 0.0, 'r0': 1.5}
+         Specified parameters:
+             Tether   {'k': 100.0, 'r0': 50.5}
+             Ligand   {'k': 100.0, 'r0': 1.0}
+             RXNAB   {'k': 200.0, 'r0': 1.97}
+
+Angles:
+     CosineSquared :
+         Default parameters:
+             {'k': 0, 't0': 3.14159}
+         Specified parameters:
+             Radial   {'k': 10, 't0': 3.14159}
+
+Computes:
+     Thermo1 ThermodynamicQuantities
+         Filter: all
+         Options: {}
+
+Loggers:
+     performance
+         Categories: ['scalar', 'string']
+         Options: {}
+         Quantities:
+             Object:  ['simulation']
+             Quantities:  ['timestep', 'tps']
+            
+
+Writers:
+     performance Table
+         Options:  {}
+         trigger:  performance_period
+         logger:  performance
+
+     trajectory GSD
+         Options:  {'filename': 'trajdump.gsd', 'dynamic': ['property', 'momentum', 'topology'], 'mode': 'wb'}
+         trigger:  gsd_period
+         filter:  all
+
+Starting FIRE minimization...
+Minimization finished.
+Applying box resize during equilibration...
+Initial box: Lx=400.0, Ly=400.0, Lz=400.0
+Target packing fraction eta: 0.08
+Target box length: [np.float64(235.67465337002872), np.float64(235.67465337002872), np.float64(235.67465337002872)]
+Box resize updater added with a 100000-step ramp
+Running equilibration for 200000 steps...
+Simulation.timestep  Simulation.tps 
+      100000          6.86424e+03   
+      200000          6.68001e+03   
+Final box after resize: Lx=235.67465337002872, Ly=235.67465337002872, Lz=235.67465337002872
+Equilibration completed successfully!
+Final timestep: 200300

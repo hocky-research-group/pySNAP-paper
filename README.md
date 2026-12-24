@@ -53,6 +53,14 @@ In every example the dynamic bonds form between reactive sites of the building
 blocks, and intramolecular bonding is permitted (`selfAvoidFlag: false`).
 The off-rate is not set directly: each production driver derives it from the
 swept bond free energy as k<sub>off</sub> = k<sub>on</sub> exp(−ε).
+The bonding period n, `trigger` in `params/prod/dybond.json`, is set so that the
+per-sweep formation probability k<sub>on</sub> n Δt is at most 0.5 in every run:
+n = 10 in `NC/` (Δt = 0.001, k<sub>on</sub> up to 50), 50 in `mixture/`
+(Δt = 0.001), and 100 in `emulsion/` and `emulsion_rigid_core/` (Δt = 0.0005).
+DyBond-v2 refuses a rate whose per-sweep probability exceeds one.
+`"use_set_temperature": true` in the same file evaluates the Metropolis factor
+at the Langevin thermostat's set kT rather than the instantaneous kinetic
+temperature; each production driver applies it to the updater after the build.
 
 ## Layout
 
@@ -63,7 +71,8 @@ INSTALL.md        # building HOOMD-blue, DyBond-v2, and pySNAP
 check_install.py  # imports, versions, and an optional short GPU run
 cluster/          # the Slurm scripts this study ran with, to adapt
 NC/ mixture/ emulsion/ emulsion_rigid_core/    # the examples themselves
-figures/          # paper_figures.ipynb, which builds Figs. 9-11 and the appendix figure
+figures/          # paper_figures.ipynb, which builds Figs. 9-11 and Fig. S2
+runs_v2/          # provenance of the production runs: versions, seeds, logs
 ```
 
 Each example directory has the same four parts:
@@ -120,19 +129,26 @@ which is how `params/prod/dybond.json` switches dynamic bonding on.
 
 ## Software
 
-| Package | Source | Verified with |
+| Package | Source | Version of the paper's runs |
 | --- | --- | --- |
-| DyBond-v2 | <https://github.com/hocky-research-group/DyBond-v2> | `09aef76` |
-| pySNAP (`snap_workflow`, `snap_analyze`, `snap_simulate`) | <https://github.com/hocky-research-group/pySNAP> | `8d71990` |
-| HOOMD-blue | <https://github.com/glotzerlab/hoomd-blue> | 5.3.1, CUDA 12.8 build |
+| DyBond-v2 | <https://github.com/hocky-research-group/DyBond-v2> | `b66ab47` |
+| pySNAP (`snap_workflow`, `snap_analyze`, `snap_simulate`) | <https://github.com/hocky-research-group/pySNAP> | `11f2128` |
+| HOOMD-blue | <https://github.com/glotzerlab/hoomd-blue> | 5.3.1, conda-forge CUDA 12.8 build |
+
+The runs used these inputs at commit `8bde8b1` of this repository, in an Apptainer
+container (`cuda12.8.1-cudnn9.8.0-ubuntu24.04.2`) on NVIDIA A100 GPUs.
+`runs_v2/SOFTWARE_VERSIONS.txt` records the versions, and
+`runs_v2/pysnap_v2.conda_explicit.txt` the exact conda environment, which
+`conda create --file` reproduces.
 
 The `params/prod/dybond.json` files use the dynamic-bond key names of pySNAP
 `111d58a` and later (`trigger`, `metropolisFlag`, `selfAvoidFlag`, and no `r0`,
 which DyBond-v2 `af24ffc` and later read from the bond potential).
 
-Built on Python 3.13 with gsd 5.0.1, numpy 2.5.3, scipy 1.18.1, matplotlib
-3.11.1, and networkx 3.6.1; see [INSTALL.md](INSTALL.md).
-<!-- TODO: record the versions that produced the shipped results/, which predate these. -->
+The processed data in `results/` were computed in the same environment: Python
+3.13.15, gsd 5.0.1, numpy 2.5.3, scipy 1.18.1, matplotlib 3.11.1, and networkx
+3.6.1 (`cluster/analyze_paper_figures.sbatch`, log in `runs_v2/cluster/logs/`). See
+[INSTALL.md](INSTALL.md) for building the stack.
 
 The analysis scripts need `gsd`, `numpy`, `scipy`, and `matplotlib`, and the
 mixture's also need `networkx`. The snapshot panels of Fig. 10B need
@@ -147,19 +163,29 @@ The trajectories are not included; those of `NC/` alone are about 1.7 GB each.
 `results/` in each example holds the rendered figure panels, and
 `results/data/` the processed quantities behind the plotted panels: the bond
 correlation, structure factor, and self-intermediate scattering function of
-Fig. 9; the bond-multiplicity counts of Fig. 10C; and the patch outer radius
+Fig. 9, with `NC/results/bondcorr_events/` holding the continuous bond correlation
+computed from the recorded bond formation and breaking events (Fig. 9B, dashed); the bond-multiplicity counts of Fig. 10C; and the patch outer radius
 against droplet diameter of Fig. 11C. `NC/results/cache/` holds the analysis cache
 written by `NC/analyze/extract_traj.py`, including the dynamic-bond counts behind
 Fig. 9A, and `figures/frames/` the last frames of the rigid-core runs at D = 50, 100,
 and 200 that Fig. 11B projects. `figures/paper_figures.ipynb` builds every results
 figure from these, with the rendered figures embedded; `figures/snapshots/` holds the
 OVITO renders it places, and `figures/output/` the figures it writes.
-All simulations use the random seed set in `params/simulation.json` (42).
+Each run drew its own random seed and stored it in `seed.txt` in its SPoint
+directory. The equilibration parameters set `random_seed: true`, and every
+production driver merges them in, so the `seed` of 42 in `params/simulation.json`
+is not used. `runs_v2/seeds.tsv` lists the seed and starting time step of all 32
+SPoints, and `runs_v2/` keeps each SPoint's `seed.txt`, `stage_start_timestep.txt`,
+and `spoint.log`, with the Slurm logs of the production (`packed_*.log`) and
+analysis (`figdata_*.log`) jobs.
 
 ## Citation
 
-If you use these inputs, please cite the paper above.
-<!-- TODO: BibTeX entry once the paper has a reference. -->
+If you use these inputs, please cite the paper:
+
+T. A. Wilcoxson, T. Li, T. R. Holoman, G. Mitra, T. M. Truskett, and G. M. Hocky,
+"Simulation and Network Assembly Pipelines for Dynamically Bonded Soft Materials,"
+[arXiv:2609.21204](https://arxiv.org/abs/2609.21204) (2026).
 
 ## License
 

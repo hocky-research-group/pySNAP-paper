@@ -112,8 +112,8 @@ and 800 binders and n = P/4 tether beads; set `DIAMETER`, `NUM_PATCHES`, and
 (2×10⁴ τ at `dt = 0.0005`) with a GSD frame every 5×10⁴ steps, 800 frames, of which
 `analyze/outer_radius_vs_D.py` averages the last 50. A production job that reaches its
 wall time is marked `incomplete` and continues from its own trajectory when submitted
-again. The check of this model against [`emulsion/`](../emulsion/) (Appendix C of the
-paper) used 5×10⁵ production steps with a frame every 5000.
+again. The check of this model against [`emulsion/`](../emulsion/) (Sec. S5 of the paper's
+Supplemental Material) used 5×10⁵ production steps with a frame every 5000.
 
 ## Two things the parameters depend on
 

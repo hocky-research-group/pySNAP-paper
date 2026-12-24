@@ -1,6 +1,6 @@
 # Running the examples on a Slurm cluster
 
-These four scripts are the ones used to run the examples on NYU's Torch cluster
+These scripts are the ones used to run the examples on NYU's Torch cluster
 (Slurm, Apptainer, shared A100 nodes). They are a worked example rather than a
 portable tool: every path, account, and image name in them is site-specific, and
 the point is the shape of the thing, which carries over.
@@ -8,8 +8,9 @@ the point is the shape of the thing, which carries over.
 | Script | What it does | Adapt |
 | --- | --- | --- |
 | [`build_stack.sbatch`](build_stack.sbatch) | Builds HOOMD-blue, DyBond-v2, and pySNAP into a container overlay, once, for every job to share | `SW`, `IMG`, the account, and the source checkouts it expects in `$SW/src` |
+| [`update_stack.sbatch`](update_stack.sbatch) | Copies an existing overlay and reinstalls pySNAP and DyBond-v2 into the copy, so the runs made with the original keep their software; runs the DyBond-v2 tests against the result | `SW`, `IMG`, the account, the two overlay names, and the checkouts in `$SRC`, each with a `COMMIT` file |
 | [`pysnap_python.sh`](pysnap_python.sh) | The interpreter the jobs run: Python inside that container, overlay read-only | `IMG`, `OVERLAY` |
-| [`setup_workflows.sh`](setup_workflows.sh) | Defines every example's workflow in one pass, plus short copies for a smoke test | `PROJ`, `SW`, `ACCOUNT` |
+| [`setup_workflows.sh`](setup_workflows.sh) | Defines every example's workflow in one pass, including the four rigid-core geometries of Fig. 11, plus short copies for a smoke test; checks the bonding probability of every production run | `PROJ`, `SW`, `PYTHON_PATH`, `ACCOUNT` |
 | [`smoke_test.sbatch`](smoke_test.sbatch) | Runs each example briefly on a GPU before the real sweeps are submitted | the paths, and which cases to run |
 
 On a cluster where a plain conda environment is enough, only the last two are
