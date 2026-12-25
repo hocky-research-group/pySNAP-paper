@@ -79,3 +79,15 @@ relevant: install by [INSTALL.md](../INSTALL.md) and use `--python-path python`.
   own run. A running job reads its pickle once, at start. To give one SPoint
   different parameters, the `params/` tree has to hold them at the moment of
   submission.
+
+## The archived container
+
+These scripts made and checked the single image of the production software that
+the top-level README links to.
+
+| Script | What it does |
+| --- | --- |
+| [`build_container.sbatch`](build_container.sbatch) | Builds `pysnap_v2.sif` from the base image and the production overlay's `/ext3`, records its checksum, and checks on CPU that four production SPoints run bit-identically in the overlay and the image; `--verify-only` repeats the check on an image built before |
+| [`check_container_gpu.sbatch`](check_container_gpu.sbatch) | Runs the NC production setup on a GPU from the image |
+| [`pysnap_container.sh`](pysnap_container.sh) | Runs commands in the image with its environment activated; distributed with it |
+| [`compare_dybond_builds.sbatch`](compare_dybond_builds.sbatch), [`compare_pysnap_release.sbatch`](compare_pysnap_release.sbatch) | Check that later DyBond-v2 builds and the pySNAP and DyBond-v2 releases give CPU trajectories bit-identical to the production versions |

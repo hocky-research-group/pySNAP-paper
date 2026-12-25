@@ -8,7 +8,8 @@ examples in
 > Tanner A. Wilcoxson, Tianhao Li, Tyla R. Holoman, Gaurav Mitra,
 > Thomas M. Truskett, and Glen M. Hocky
 >
-> *In preparation.* <!-- TODO: journal reference, arXiv identifier, and DOI -->
+> [arXiv:2609.21204](https://arxiv.org/abs/2609.21204) (2026).
+> <!-- Add the journal reference and DOI on publication. -->
 
 The paper presents two pieces of software. **DyBond-v2** is a plugin for the
 [HOOMD-blue](https://glotzerlab.engin.umich.edu/hoomd-blue/) molecular dynamics
@@ -141,6 +142,32 @@ container (`cuda12.8.1-cudnn9.8.0-ubuntu24.04.2`) on NVIDIA A100 GPUs.
 `runs_v2/pysnap_v2.conda_explicit.txt` the exact conda environment, which
 `conda create --file` reproduces.
 
+### Container
+
+The software of the production runs is also available as one Apptainer image,
+`pysnap_v2.sif`, from the [pySNAP paper Box folder](https://nyu.box.com/s/t1u1811lq9oycr6mvm28eibatl754v5e),
+with its checksum in `SHA256SUMS`. It is the base image above with the conda
+environment of the runs installed under `/ext3`: HOOMD-blue 5.3.1 (CUDA 12.8),
+DyBond-v2 `b66ab47`, and pySNAP `11f2128`, with Python 3.13.15. The script
+`pysnap_container.sh` beside it (also in [`cluster/`](cluster/pysnap_container.sh))
+runs commands in the image with the environment activated, using the GPU when
+`nvidia-smi` finds one:
+
+```
+./pysnap_container.sh --check            # verify the checksum, print versions and GPU
+./pysnap_container.sh python run.py      # run a command
+./pysnap_container.sh                    # open a shell
+```
+
+`./pysnap_container.sh --help` covers binding directories and use in Slurm jobs.
+With Apptainer directly, `apptainer run --nv pysnap_v2.sif python run.py` does the
+same; `--nv` exposes the host's NVIDIA driver. Production
+runs of four SPoints from the image are bit-identical on CPU to runs in the
+original environment. [`cluster/build_container.sbatch`](cluster/build_container.sbatch)
+built the image and ran that check, and
+[`cluster/check_container_gpu.sbatch`](cluster/check_container_gpu.sbatch) checks
+that it runs on a GPU.
+
 The `params/prod/dybond.json` files use the dynamic-bond key names of pySNAP
 `111d58a` and later (`trigger`, `metropolisFlag`, `selfAvoidFlag`, and no `r0`,
 which DyBond-v2 `af24ffc` and later read from the bond potential).
@@ -178,6 +205,9 @@ is not used. `runs_v2/seeds.tsv` lists the seed and starting time step of all 32
 SPoints, and `runs_v2/` keeps each SPoint's `seed.txt`, `stage_start_timestep.txt`,
 and `spoint.log`, with the Slurm logs of the production (`packed_*.log`) and
 analysis (`figdata_*.log`) jobs.
+
+A copy of this repository is archived with the container in the
+[pySNAP paper Box folder](https://nyu.box.com/s/t1u1811lq9oycr6mvm28eibatl754v5e).
 
 ## Citation
 
