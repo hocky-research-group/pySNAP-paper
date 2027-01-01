@@ -193,7 +193,8 @@ into OVITO's Python (`ovitos -m pip install matplotlib`).
 
 ## Data
 
-The trajectories are not included; those of `NC/` alone are about 1.7 GB each.
+The trajectories are not in this repository, because those of `NC/` alone are about
+1.7 GB each; they are archived on Box, as described at the end of this section.
 `results/` in each example holds the rendered figure panels, and
 `results/data/` the processed quantities behind the plotted panels: the bond
 correlation, structure factor, and self-intermediate scattering function of
@@ -214,8 +215,17 @@ SPoints, and `runs_v2/` keeps each SPoint's `seed.txt`, `stage_start_timestep.tx
 and `spoint.log`, with the Slurm logs of the production (`packed_*.log`) and
 analysis (`figdata_*.log`) jobs.
 
-A copy of this repository is archived with the container in the
+The raw data are in the
 [pySNAP paper Box folder](https://nyu.box.com/s/t1u1811lq9oycr6mvm28eibatl754v5e).
+Its `raw_data/` holds the production run tree as it ran on our cluster, one
+uncompressed tar per example (`NC.tar`, `mixture.tar`, `emulsion.tar`,
+`emulsion_rigid_core.tar`; 26 GB in all), each unpacking to
+`pysnap-paper_v2/<example>/` with the parameters, the equilibration and production
+trajectories (`trajdump.gsd`), the workflow state, and the analysis output of every
+SPoint. `misc.tar` holds the figure, benchmark, and cluster directories of that tree.
+`MANIFEST.txt` lists every file with its size, and `SHA256SUMS` holds the checksums
+of the tars (`sha256sum -c SHA256SUMS`). The folder also holds the container
+described above and a copy of this repository at release v1.0.1.
 
 ## Citation
 
