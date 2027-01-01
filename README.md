@@ -76,6 +76,13 @@ figures/          # paper_figures.ipynb, which builds Figs. 9-11 and Fig. S2
 runs_v2/          # provenance of the production runs: versions, seeds, logs
 ```
 
+The example drivers, analysis scripts, and figure notebook use paths relative to
+this repository. The Slurm scripts in `cluster/` and `benchmarks/` are kept as they
+ran, with the absolute paths of our cluster (`/projects/...`, `/scratch/...`);
+change those paths before running them elsewhere. The absolute paths recorded in
+the headers of the processed data and in the logs under `runs_v2/` show where
+each input came from and are not read by any script.
+
 Each example directory has the same four parts:
 
 ```

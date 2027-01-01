@@ -67,7 +67,7 @@ SNAPSHOTS = FIGURES / "snapshots"
 OUTPUT = FIGURES / "output"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
-print("repository:", REPO)
+print("repository:", REPO.name)
 print("snapshots :", sorted(p.name for p in SNAPSHOTS.glob("*.png")) or "none rendered yet")
 """),
     code('''
