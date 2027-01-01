@@ -201,8 +201,9 @@ Fig. 9, with `NC/results/bondcorr_events/` holding the continuous bond correlati
 computed from the recorded bond formation and breaking events (Fig. 9B, dashed); the bond-multiplicity counts of Fig. 10C; and the patch outer radius
 against droplet diameter of Fig. 11C. `NC/results/cache/` holds the analysis cache
 written by `NC/analyze/extract_traj.py`, including the dynamic-bond counts behind
-Fig. 9A, and `figures/frames/` the last frames of the rigid-core runs at D = 50, 100,
-and 200 that Fig. 11B projects. `figures/paper_figures.ipynb` builds every results
+Fig. 9A, and `figures/frames/` single frames extracted by `figures/prepare_frames.py`:
+the last frames of the rigid-core runs at D = 50, 100, and 200 that Fig. 11B projects,
+and the frames `figures/render_snapshots.py` renders into the OVITO snapshots. `figures/paper_figures.ipynb` builds every results
 figure from these, with the rendered figures embedded; `figures/snapshots/` holds the
 OVITO renders it places, and `figures/output/` the figures it writes.
 Each run drew its own random seed and stored it in `seed.txt` in its SPoint

@@ -5,10 +5,9 @@ __pycache__/
 
 # Trajectories are too large to version
 *.gsd
-# except the last frames Fig. 11B projects, a few hundred kB in all
-!figures/frames/rigid_D50_last.gsd
-!figures/frames/rigid_D100_last.gsd
-!figures/frames/rigid_D200_last.gsd
+# except the single frames in figures/frames/ that Fig. 11B projects and
+# render_snapshots.py renders, about 15 MB in all
+!figures/frames/*.gsd
 
 # Directories a workflow run creates at the top of an example. Anchored to
 # depth two so that params/equil/, params/prod/, and results/data/ stay tracked.
